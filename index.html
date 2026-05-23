@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qatar A&E — Proposal & Pricing Model</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  :root{
+    --ink:#10261f;
+    --paper:#f4f1e9;
+    --paper2:#ece7da;
+    --line:#c9c0aa;
+    --line2:#ddd5c1;
+    --accent:#0e6b5c;        /* qatar teal-green */
+    --accent2:#8a1c2b;       /* qatar maroon */
+    --gold:#a8852c;
+    --muted:#6b6557;
+    --good:#0e6b5c;
+    --warn:#8a1c2b;
+    --shadow:0 1px 0 #fff8, 0 18px 40px -22px rgba(16,38,31,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(rgba(201,192,170,.18) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(201,192,170,.18) 1px,transparent 1px);
+    background-size:26px 26px;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .disp{font-family:'Fraunces',serif}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    color:var(--paper);
+    border-bottom:3px solid var(--gold);
+  }
+  .hwrap{max-width:1280px;margin:0 auto;padding:14px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:13px}
+  .mark{
+    width:42px;height:42px;flex:none;border:1.5px solid var(--gold);
+    display:grid;place-items:center;position:relative;
+  }
+  .mark svg{width:26px;height:26px}
+  .logo h1{font-family:'Fraunces',serif;font-weight:500;font-size:1.22rem;letter-spacing:.2px;line-height:1.05}
+  .logo .sub{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+  .htotals{margin-left:auto;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .ht{ text-align:right }
+  .ht .lab{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:#b9c4bd}
+  .ht .val{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:500;color:#fff}
+  .ht .val.acc{color:var(--gold)}
+
+  /* ---------- TABS ---------- */
+  nav.tabs{
+    background:var(--paper2);border-bottom:1px solid var(--line);
+    position:sticky;top:73px;z-index:40;
+  }
+  .twrap{max-width:1280px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:thin}
+  .tab{
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;
+    padding:13px 18px;cursor:pointer;border:none;background:none;color:var(--muted);
+    white-space:nowrap;border-bottom:2px solid transparent;transition:.18s;display:flex;gap:8px;align-items:center;
+  }
+  .tab .n{font-size:.6rem;opacity:.55}
+  .tab:hover{color:var(--ink);background:#0000000a}
+  .tab.on{color:var(--accent);border-bottom-color:var(--accent);background:#fff6}
+  .tab.on .n{color:var(--accent);opacity:1}
+
+  /* ---------- LAYOUT ---------- */
+  main{max-width:1280px;margin:0 auto;padding:30px 26px 120px}
+  .panel{display:none;animation:fade .3s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .ptitle{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .ptitle h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.7rem}
+  .ptitle .idx{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent2);font-weight:600}
+  .pdesc{color:var(--muted);font-size:.9rem;margin-bottom:24px;max-width:760px}
+
+  .grid{display:grid;gap:22px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:880px){.g2,.g3{grid-template-columns:1fr}}
+
+  .card{
+    background:#fffdf7;border:1px solid var(--line);box-shadow:var(--shadow);
+    padding:22px;position:relative;
+  }
+  .card::before{content:"";position:absolute;top:0;left:0;width:34px;height:3px;background:var(--accent)}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+
+  label{display:block;font-size:.74rem;font-weight:500;letter-spacing:.4px;color:var(--muted);margin-bottom:5px;text-transform:uppercase}
+  input,select,textarea{
+    width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:.92rem;color:var(--ink);
+    background:#fff;border:1px solid var(--line);padding:9px 11px;transition:.15s;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #0e6b5c22}
+  input.mono{font-family:'IBM Plex Mono',monospace}
+  .field{margin-bottom:15px}
+  .row{display:grid;gap:13px}
+  .r2{grid-template-columns:1fr 1fr}
+  .r3{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:680px){.r2,.r3{grid-template-columns:1fr}}
+  .hint{font-size:.68rem;color:var(--muted);margin-top:4px;font-style:italic}
+
+  /* checkboxes for disciplines */
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:680px){.checklist{grid-template-columns:1fr}}
+  .chk{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--line2);background:#fff;cursor:pointer;font-size:.84rem;transition:.15s}
+  .chk:hover{border-color:var(--accent);background:#0e6b5c08}
+  .chk.sel{border-color:var(--accent);background:#0e6b5c12}
+  .chk input{width:auto}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:.84rem}
+  th{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+  th.num,td.num{text-align:right}
+  td{padding:7px 10px;border-bottom:1px solid var(--line2)}
+  tr:hover td{background:#0e6b5c06}
+  td input,td select{padding:6px 8px;font-size:.84rem}
+  tfoot td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:none;padding-top:11px}
+  .tnum{font-family:'IBM Plex Mono',monospace}
+
+  button.btn{
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;
+    background:var(--accent);color:#fff;border:none;padding:10px 16px;cursor:pointer;transition:.15s;
+  }
+  button.btn:hover{background:#0a5546}
+  button.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+  button.btn.ghost:hover{background:#0e6b5c12}
+  button.btn.danger{background:none;color:var(--accent2);border:1px solid var(--accent2);padding:5px 9px;font-size:.62rem}
+  button.btn.danger:hover{background:#8a1c2b12}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+  /* fee summary big numbers */
+  .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  @media(max-width:880px){.statgrid{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--ink);color:var(--paper);padding:18px 20px;position:relative;overflow:hidden}
+  .stat::after{content:"";position:absolute;right:-20px;bottom:-20px;width:80px;height:80px;border:1px solid #ffffff15;border-radius:50%}
+  .stat .lab{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:#9fb3ab}
+  .stat .big{font-family:'Fraunces',serif;font-size:1.85rem;font-weight:500;margin-top:6px;line-height:1}
+  .stat .big .cur{font-size:.85rem;color:var(--gold);margin-right:4px}
+  .stat.gold{background:var(--gold);color:#1a1305}
+  .stat.gold .lab{color:#3d2e09}
+  .stat.gold .big .cur{color:#3d2e09}
+  .stat.maroon{background:var(--accent2)}
+  .stat.maroon .lab{color:#e9bcc1}
+
+  .bar{height:26px;background:var(--paper2);border:1px solid var(--line);display:flex;overflow:hidden;margin:6px 0 4px}
+  .seg{height:100%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:#fff;min-width:0;transition:width .4s}
+
+  .pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+  .pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  .toggle{display:flex;border:1px solid var(--line);background:#fff;overflow:hidden}
+  .toggle button{flex:1;border:none;background:none;padding:8px;font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--muted)}
+  .toggle button.on{background:var(--accent);color:#fff}
+
+  .note{font-size:.8rem;color:var(--muted);background:#0e6b5c0a;border-left:3px solid var(--accent);padding:11px 14px;margin-top:14px}
+  .warnnote{border-left-color:var(--accent2);background:#8a1c2b0a}
+
+  .addrow{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent);background:none;border:1px dashed var(--accent);padding:8px 14px;cursor:pointer;width:100%;margin-top:8px}
+  .addrow:hover{background:#0e6b5c0c}
+
+  .small{font-size:.78rem}
+  .tag{font-size:.6rem;font-family:'IBM Plex Mono',monospace;color:var(--gold);letter-spacing:1px}
+
+  /* proposal preview */
+  #proposalDoc{background:#fff;border:1px solid var(--line);padding:46px 50px;box-shadow:var(--shadow);font-size:.86rem;line-height:1.6}
+  #proposalDoc h1{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:600;margin-bottom:4px}
+  #proposalDoc h2{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  #proposalDoc table{margin:8px 0}
+  #proposalDoc .docline{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line2);padding:3px 0}
+  .docmeta{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;font-size:.82rem}
+  .docmeta div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line2);padding:3px 0}
+  .docmeta span:first-child{color:var(--muted)}
+  .checkitem{padding:3px 0 3px 18px;position:relative}
+  .checkitem::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+
+  .miniflag{display:inline-flex;height:13px;vertical-align:middle;border:1px solid #ffffff30}
+  .miniflag i{display:block;height:100%}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="logo">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#a8852c" stroke-width="1.4">
+          <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Proposal &amp; Pricing Model</h1>
+        <div class="sub">Architecture · Engineering · Qatar</div>
+      </div>
+    </div>
+    <div class="htotals">
+      <div class="ht">
+        <div class="lab">Construction Cost</div>
+        <div class="val" id="hCost">QAR 0</div>
+      </div>
+      <div class="ht">
+        <div class="lab">Total Professional Fee</div>
+        <div class="val acc" id="hFee">QAR 0</div>
+      </div>
+      <div class="ht">
+        <div class="lab">Effective Rate</div>
+        <div class="val" id="hRate">0.0%</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="twrap" id="tabbar"></div>
+</nav>
+
+<main>
+  <!-- 1. IDENTITY -->
+  <section class="panel on" data-panel="identity">
+    <div class="ptitle"><span class="idx">01</span><h2>Firm &amp; Project Identity</h2></div>
+    <p class="pdesc">Establish the legal, regulatory and project context. These values populate the proposal header and drive currency formatting throughout.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Firm Parameters</h3>
+        <div class="field"><label>Firm Name</label><input id="firmName" value="Doha Design Consultants WLL"></div>
+        <div class="row r2">
+          <div class="field"><label>Legal Entity</label>
+            <select id="firmEntity"><option>LLC</option><option selected>WLL</option><option>Branch Office</option><option>Sole Establishment</option></select>
+          </div>
+          <div class="field"><label>CR Number</label><input class="mono" id="firmCR" value="QA-114532"></div>
+        </div>
+        <div class="row r2">
+          <div class="field"><label>UPDA Classification</label>
+            <select id="firmUPDA"><option>Grade A</option><option selected>Grade B</option><option>Grade C</option></select>
+          </div>
+          <div class="field"><label>MME License</label><input class="mono" id="firmMME" value="MME-ENG-2291"></div>
+        </div>
+        <div class="row r2">
+          <div class="field"><label>Reporting Currency</label>
+            <select id="currency"><option value="QAR" selected>QAR — Qatari Riyal</option><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option></select>
+          </div>
+          <div class="field"><label>Office</label>
+            <select id="firmOffice"><option selected>Doha</option><option>Lusail</option><option>Al Wakra</option><option>Al Rayyan</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Project Identity</h3>
+        <div class="row r2">
+          <div class="field"><label>Project Name</label><input id="projName" value="Lusail Marina Tower"></div>
+          <div class="field"><label>Reference No.</label><input class="mono" id="projRef" value="DDC-2026-018"></div>
+        </div>
+        <div class="row r2">
+          <div class="field"><label>Project Type</label>
+            <select id="projType">
+              <option>Residential</option><option>Commercial</option><option selected>Mixed-Use</option>
+              <option>Infrastructure</option><option>Industrial</option><option>Hospitality</option>
+              <option>Healthcare</option><option>Education</option><option>Cultural</option>
+              <option>Sports</option><option>Masterplan</option>
+            </select>
+          </div>
+          <div class="field"><label>Location / Zone</label><input id="projLoc" value="Lusail — Marina District, Plot 4471"></div>
+        </div>
+        <div class="row r2">
+          <div class="field"><label>Client Name</label><input id="clientName" value="Lusail Real Estate Dev. Co."></div>
+          <div class="field"><label>Client Type</label>
+            <select id="clientType"><option>Government</option><option selected>Semi-Government</option><option>Private</option><option>Developer</option><option>Contractor</option></select>
+          </div>
+        </div>
+        <div class="row r3">
+          <div class="field"><label>Proposal Date</label><input type="date" id="propDate"></div>
+          <div class="field"><label>Validity (days)</label><input class="mono" type="number" id="propValid" value="60"></div>
+          <div class="field"><label>Revision</label><input class="mono" id="propRev" value="R0"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SCOPE -->
+  <section class="panel" data-panel="scope">
+    <div class="ptitle"><span class="idx">02</span><h2>Scope of Services</h2></div>
+    <p class="pdesc">Select active disciplines and design phases. Disciplines selected here appear in the fee engine; phase weighting drives the percentage-of-construction-cost distribution.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Discipline Coverage</h3>
+        <div class="checklist" id="discList"></div>
+      </div>
+      <div class="card">
+        <h3>Phases / Stages — Fee Weighting (%)</h3>
+        <table>
+          <thead><tr><th>Phase</th><th class="num">Weight %</th><th class="num">Active</th></tr></thead>
+          <tbody id="phaseBody"></tbody>
+          <tfoot><tr><td>Total weighting</td><td class="num tnum" id="phaseTotal">0%</td><td></td></tr></tfoot>
+        </table>
+        <div class="note" id="phaseWarn">Phase weights should sum to 100% across active phases.</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>Deliverables &amp; BIM</h3>
+      <div class="row r3">
+        <div class="field"><label>Drawing Set Format</label>
+          <select id="delFormat"><option>PDF + DWG</option><option selected>PDF + DWG + RVT</option><option>PDF only</option></select>
+        </div>
+        <div class="field"><label>BIM Level of Detail</label>
+          <select id="delLOD"><option>LOD 200</option><option selected>LOD 300</option><option>LOD 400</option><option>LOD 500</option></select>
+        </div>
+        <div class="field"><label>3D Renders Included</label><input class="mono" type="number" id="delRenders" value="12"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEE STRUCTURE -->
+  <section class="panel" data-panel="fee">
+    <div class="ptitle"><span class="idx">03</span><h2>Fee Structure</h2></div>
+    <p class="pdesc">Choose the fee basis. The Percentage-of-Construction-Cost engine applies a sliding scale and per-discipline split; the Lump Sum option lets you set fees directly; Time &amp; Expense rolls up from the Manhour tab.</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3>Fee Basis</h3>
+      <div class="toggle" id="basisToggle">
+        <button data-basis="pocc" class="on">% of Construction Cost</button>
+        <button data-basis="lump">Lump Sum</button>
+        <button data-basis="te">Time &amp; Expense</button>
+      </div>
+    </div>
+
+    <!-- POCC -->
+    <div id="basis-pocc">
+      <div class="grid g2">
+        <div class="card">
+          <h3>Construction Cost &amp; Sliding Scale</h3>
+          <div class="row r2">
+            <div class="field"><label>Est. Construction Cost (QAR)</label><input class="mono" type="number" id="constCost" value="180000000"></div>
+            <div class="field"><label>Cost Basis</label>
+              <select id="costBasis"><option selected>Firm estimate</option><option>Client-provided</option><option>Benchmark</option></select>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Threshold up to (QAR)</th><th class="num">Base Rate %</th></tr></thead>
+            <tbody id="scaleBody"></tbody>
+          </table>
+          <div class="hint">The applicable base rate is selected from the lowest threshold that the construction cost falls within.</div>
+          <div class="note">Applicable base rate: <strong id="appliedRate">—</strong></div>
+        </div>
+        <div class="card">
+          <h3>Adjustments</h3>
+          <div class="field">
+            <label>Complexity Rating</label>
+            <select id="complexity">
+              <option value="0">Low (±0%)</option>
+              <option value="0.08" selected>Medium (+8%)</option>
+              <option value="0.18">High (+18%)</option>
+              <option value="0.30">Iconic (+30%)</option>
+            </select>
+          </div>
+          <div class="field"><label>Fast-track Premium (%)</label><input class="mono" type="number" id="fastTrack" value="0"></div>
+          <div class="field"><label>Scope Uncertainty Buffer (%)</label><input class="mono" type="number" id="buffer" value="3"></div>
+          <div class="note">Effective fee rate after adjustments: <strong id="effRate">—</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LUMP -->
+    <div id="basis-lump" style="display:none">
+      <div class="card">
+        <h3>Lump Sum by Discipline</h3>
+        <p class="small" style="color:var(--muted);margin-bottom:12px">Enter a fixed fee per active discipline. Add contingency &amp; inflation provisions below.</p>
+        <table>
+          <thead><tr><th>Discipline</th><th class="num">Lump Fee (QAR)</th></tr></thead>
+          <tbody id="lumpBody"></tbody>
+          <tfoot><tr><td>Subtotal</td><td class="num tnum" id="lumpSub">QAR 0</td></tr></tfoot>
+        </table>
+        <div class="row r2" style="margin-top:16px">
+          <div class="field"><label>Contingency Allowance (%)</label><input class="mono" type="number" id="lumpCont" value="4"></div>
+          <div class="field"><label>Inflation Provision (%)</label><input class="mono" type="number" id="lumpInfl" value="2.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TE -->
+    <div id="basis-te" style="display:none">
+      <div class="card">
+        <h3>Time &amp; Expense</h3>
+        <div class="note">The Time &amp; Expense fee is calculated from the <strong>Manhours &amp; Resources</strong> tab. Current rolled-up labour cost (with overhead &amp; profit) is shown below. Adjust staff hours there.</div>
+        <div class="statgrid" style="margin-top:18px;grid-template-columns:1fr 1fr 1fr">
+          <div class="stat"><div class="lab">Total Manhours</div><div class="big" id="teHours">0</div></div>
+          <div class="stat"><div class="lab">Raw Labour</div><div class="big"><span class="cur">QAR</span><span id="teRaw">0</span></div></div>
+          <div class="stat gold"><div class="lab">Billable (incl. OH+Profit)</div><div class="big"><span class="cur">QAR</span><span id="teBill">0</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- discipline split (POCC) -->
+    <div class="card" id="discSplitCard" style="margin-top:22px">
+      <h3>Per-Discipline Fee Split (% of Construction Cost basis)</h3>
+      <table>
+        <thead><tr><th>Discipline</th><th class="num">Split %</th><th class="num">Fee (QAR)</th></tr></thead>
+        <tbody id="splitBody"></tbody>
+        <tfoot><tr><td>Total split</td><td class="num tnum" id="splitTotal">0%</td><td class="num tnum" id="splitFee">QAR 0</td></tr></tfoot>
+      </table>
+      <div class="hint">Splits are normalized automatically if they do not sum to 100%.</div>
+    </div>
+  </section>
+
+  <!-- 4. MANHOURS -->
+  <section class="panel" data-panel="manhour">
+    <div class="ptitle"><span class="idx">04</span><h2>Manhours &amp; Resources</h2></div>
+    <p class="pdesc">Set staff rates and estimated hours. The overhead multiplier and profit margin convert raw rates into billable rates — the Qatar market typically runs 2.5×–3.5× overhead.</p>
+    <div class="grid g3" style="margin-bottom:22px">
+      <div class="card" style="grid-column:span 1">
+        <h3>Multipliers</h3>
+        <div class="field"><label>Overhead Multiplier (×)</label><input class="mono" type="number" step="0.1" id="ohMult" value="2.9"></div>
+        <div class="field"><label>Profit Margin (%)</label><input class="mono" type="number" id="profitM" value="15"></div>
+        <div class="field"><label>Avg. Utilization (%)</label><input class="mono" type="number" id="util" value="78"></div>
+        <div class="note small">Billable = Raw × Overhead × (1 + Profit). Utilization shown for FTE planning only.</div>
+      </div>
+      <div class="card" style="grid-column:span 2">
+        <h3>Resource Summary</h3>
+        <div class="statgrid" style="grid-template-columns:1fr 1fr">
+          <div class="stat"><div class="lab">Total Hours</div><div class="big" id="mhHours">0</div></div>
+          <div class="stat"><div class="lab">FTE Equivalent</div><div class="big" id="mhFTE">0</div></div>
+          <div class="stat maroon"><div class="lab">Raw Labour Cost</div><div class="big"><span class="cur">QAR</span><span id="mhRaw">0</span></div></div>
+          <div class="stat gold"><div class="lab">Billable Cost</div><div class="big"><span class="cur">QAR</span><span id="mhBill">0</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Staff Categories — Rates &amp; Hours</h3>
+      <table>
+        <thead><tr><th>Role</th><th class="num">Raw Rate (QAR/h)</th><th class="num">Billable (QAR/h)</th><th class="num">Hours</th><th class="num">Cost (QAR)</th><th></th></tr></thead>
+        <tbody id="staffBody"></tbody>
+        <tfoot><tr><td>Totals</td><td></td><td></td><td class="num tnum" id="staffHours">0</td><td class="num tnum" id="staffCost">QAR 0</td><td></td></tr></tfoot>
+      </table>
+      <button class="addrow" id="addStaff">+ Add staff category</button>
+    </div>
+  </section>
+
+  <!-- 5. DIRECT COSTS -->
+  <section class="panel" data-panel="direct">
+    <div class="ptitle"><span class="idx">05</span><h2>Direct Costs &amp; Reimbursables</h2></div>
+    <p class="pdesc">Itemize reimbursable expenses — travel, printing, authority fees, software, surveys. Each line is quantity × unit rate. These add to the fee at cost (subconsultant markups handled separately).</p>
+    <div class="card">
+      <h3>Reimbursable Line Items</h3>
+      <table>
+        <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit Rate (QAR)</th><th class="num">Total (QAR)</th><th></th></tr></thead>
+        <tbody id="directBody"></tbody>
+        <tfoot><tr><td colspan="3">Total Direct Costs</td><td class="num tnum" id="directTotal">QAR 0</td><td></td></tr></tfoot>
+      </table>
+      <button class="addrow" id="addDirect">+ Add reimbursable item</button>
+    </div>
+  </section>
+
+  <!-- 6. SUBCONSULTANTS -->
+  <section class="panel" data-panel="subs">
+    <div class="ptitle"><span class="idx">06</span><h2>Subconsultants</h2></div>
+    <p class="pdesc">Specialist subconsultants with their quoted fee and your applied markup (typically 10–15% in the Qatar market). The marked-up total flows into the overall fee.</p>
+    <div class="card">
+      <h3>Subconsultant Register</h3>
+      <table>
+        <thead><tr><th>Discipline</th><th>Company</th><th class="num">Fee (QAR)</th><th class="num">Markup %</th><th class="num">Billed (QAR)</th><th></th></tr></thead>
+        <tbody id="subBody"></tbody>
+        <tfoot><tr><td colspan="2">Totals</td><td class="num tnum" id="subFee">QAR 0</td><td></td><td class="num tnum" id="subBilled">QAR 0</td><td></td></tr></tfoot>
+      </table>
+      <button class="addrow" id="addSub">+ Add subconsultant</button>
+    </div>
+  </section>
+
+  <!-- 7. TECHNICAL -->
+  <section class="panel" data-panel="technical">
+    <div class="ptitle"><span class="idx">07</span><h2>Technical Project Parameters</h2></div>
+    <p class="pdesc">Quantitative project metrics. GFA drives the per-m² benchmark check; LOD, GSAS target and complexity feed risk and methodology narratives in the proposal.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Areas &amp; Massing</h3>
+        <div class="field"><label>Gross Floor Area (m²)</label><input class="mono" type="number" id="gfa" value="64000"></div>
+        <div class="field"><label>Net Floor Area (m²)</label><input class="mono" type="number" id="nfa" value="49500"></div>
+        <div class="field"><label>Site Area (m²)</label><input class="mono" type="number" id="siteArea" value="8200"></div>
+        <div class="field"><label>Plot Ratio / FAR</label><input class="mono" type="number" step="0.1" id="far" value="7.8"></div>
+      </div>
+      <div class="card">
+        <h3>Building</h3>
+        <div class="row r2">
+          <div class="field"><label>Floors Above</label><input class="mono" type="number" id="floorsA" value="42"></div>
+          <div class="field"><label>Basement Levels</label><input class="mono" type="number" id="floorsB" value="3"></div>
+        </div>
+        <div class="row r2">
+          <div class="field"><label>Height (m)</label><input class="mono" type="number" id="height" value="168"></div>
+          <div class="field"><label>No. of Blocks</label><input class="mono" type="number" id="blocks" value="1"></div>
+        </div>
+        <div class="field"><label>No. of Units / Rooms</label><input class="mono" type="number" id="units" value="280"></div>
+      </div>
+      <div class="card">
+        <h3>Performance &amp; Program</h3>
+        <div class="field"><label>GSAS / LEED Target</label>
+          <select id="gsas"><option>None</option><option>GSAS 2-Star</option><option selected>GSAS 3-Star</option><option>GSAS 4-Star</option><option>LEED Gold</option></select>
+        </div>
+        <div class="field"><label>Structural System</label>
+          <select id="struct"><option>RC Frame</option><option selected>RC Core + Outrigger</option><option>Steel Composite</option><option>Post-Tensioned</option></select>
+        </div>
+        <div class="field"><label>Total Program (months)</label><input class="mono" type="number" id="program" value="38"></div>
+        <div class="note small">GFA benchmark: <strong id="gfaBench">—</strong> per m²</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. AUTHORITIES -->
+  <section class="panel" data-panel="authority">
+    <div class="ptitle"><span class="idx">08</span><h2>Authority &amp; Regulatory</h2></div>
+    <p class="pdesc">Qatar-specific approval bodies. Select the authorities whose NOC/submission coordination is included in scope; counts feed the assumptions and exclusions schedule.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Approval Bodies (in scope)</h3>
+        <div class="checklist" id="authList"></div>
+      </div>
+      <div class="card">
+        <h3>Submission Allowances</h3>
+        <div class="field"><label>NOC Applications Included</label><input class="mono" type="number" id="nocCount" value="6"></div>
+        <div class="field"><label>Authority Revision Rounds</label><input class="mono" type="number" id="authRev" value="2"></div>
+        <div class="field"><label>Estimated Approval Lead Time (weeks)</label><input class="mono" type="number" id="authLead" value="10"></div>
+        <div class="note">Authorities in scope: <strong id="authCount">0</strong>. Additional NOCs beyond the included count are charged as a variation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CONTRACT / PAYMENT -->
+  <section class="panel" data-panel="contract">
+    <div class="ptitle"><span class="idx">09</span><h2>Contract, Payment &amp; Program</h2></div>
+    <p class="pdesc">Commercial terms. The payment milestone table must sum to 100% of fee; values here populate the proposal's terms section.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Contract &amp; Legal</h3>
+        <div class="row r2">
+          <div class="field"><label>Contract Form</label>
+            <select id="contractType"><option>FIDIC White Book</option><option selected>MoM Standard</option><option>FIDIC Yellow</option><option>Bespoke</option></select>
+          </div>
+          <div class="field"><label>Dispute Resolution</label>
+            <select id="dispute"><option selected>QICCA Arbitration</option><option>ICC Arbitration</option><option>Qatar Courts</option></select>
+          </div>
+        </div>
+        <div class="row r2">
+          <div class="field"><label>Liability Cap (× fee)</label><input class="mono" type="number" step="0.5" id="liability" value="1"></div>
+          <div class="field"><label>PI Insurance (QAR M)</label><input class="mono" type="number" id="piIns" value="20"></div>
+        </div>
+        <div class="row r2">
+          <div class="field"><label>Defects Liability (months)</label><input class="mono" type="number" id="dlp" value="12"></div>
+          <div class="field"><label>Governing Law</label><input id="govLaw" value="Qatar Civil Code"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Payment Terms</h3>
+        <div class="row r3">
+          <div class="field"><label>Advance (%)</label><input class="mono" type="number" id="payAdvance" value="10"></div>
+          <div class="field"><label>Retention (%)</label><input class="mono" type="number" id="payRetention" value="5"></div>
+          <div class="field"><label>Net Days</label><input class="mono" type="number" id="payDays" value="45"></div>
+        </div>
+        <table>
+          <thead><tr><th>Milestone</th><th class="num">% of Fee</th><th class="num">Amount (QAR)</th></tr></thead>
+          <tbody id="payBody"></tbody>
+          <tfoot><tr><td>Total</td><td class="num tnum" id="payTotal">0%</td><td class="num tnum" id="payAmt">QAR 0</td></tr></tfoot>
+        </table>
+        <div class="note" id="payWarn">Milestone percentages should total 100%.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. SUMMARY / PROPOSAL -->
+  <section class="panel" data-panel="summary">
+    <div class="ptitle"><span class="idx">10</span><h2>Fee Summary &amp; Proposal</h2></div>
+    <p class="pdesc">Consolidated commercial summary across all parameters, plus a generated proposal document. Export to print/PDF or save your inputs.</p>
+
+    <div class="statgrid">
+      <div class="stat"><div class="lab">Professional Fee</div><div class="big"><span class="cur" id="c1">QAR</span><span id="sumProf">0</span></div></div>
+      <div class="stat maroon"><div class="lab">Reimbursables + Subs</div><div class="big"><span class="cur">QAR</span><span id="sumExp">0</span></div></div>
+      <div class="stat gold"><div class="lab">Total Proposal Value</div><div class="big"><span class="cur">QAR</span><span id="sumTotal">0</span></div></div>
+      <div class="stat"><div class="lab">Effective % of Const.</div><div class="big" id="sumPct">0%</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>Fee Composition</h3>
+        <div class="bar" id="compBar"></div>
+        <div id="compLegend" class="small" style="margin-top:10px"></div>
+        <div class="note small" id="basisNote"></div>
+      </div>
+      <div class="card">
+        <h3>Sanity Checks</h3>
+        <div id="checks" class="small"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h3>Actions</h3>
+      <div class="btnrow">
+        <button class="btn" id="genProp">Generate Proposal Document</button>
+        <button class="btn ghost" id="printBtn">Print / Save as PDF</button>
+        <button class="btn ghost" id="saveBtn">Save Inputs (JSON)</button>
+        <button class="btn ghost" id="loadBtn">Load Inputs</button>
+        <input type="file" id="fileIn" accept="application/json" style="display:none">
+      </div>
+    </div>
+
+    <div id="proposalDoc" style="margin-top:24px;display:none"></div>
+  </section>
+</main>
+
+<script>
+/* ============================ STATE ============================ */
+const fmtCur = n => new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n||0));
+const symbol = ()=>document.getElementById('currency').value;
+const $ = id => document.getElementById(id);
+const num = id => parseFloat($(id).value)||0;
+
+const DISCIPLINES = [
+  ['Architecture',true,28],['Structural Engineering',true,18],['MEP Engineering',true,22],
+  ['Civil Engineering',true,8],['Interior Design / FF&E',false,7],['Urban Design / Masterplanning',false,0],
+  ['Façade Engineering',true,6],['Fire & Life Safety',true,4],['Landscape Architecture',false,3],
+  ['Sustainability / GSAS',true,4],['Acoustic Engineering',false,0],['Traffic & Transportation',false,0],
+  ['IT/ICT/ELV',false,0],['BIM Management',true,1],['Cost Estimation / QS',false,0],['Geotechnical Coord.',false,0]
+];
+
+const PHASES = [
+  ['Concept Design',15,true],['Design Development',20,true],['Construction Documents',30,true],
+  ['Tender & Procurement',8,true],['Construction Supervision',25,true],['Post-Construction / As-Built',2,true],
+  ['Feasibility Study',0,false],['Value Engineering',0,false]
+];
+
+const SCALE = [
+  [50000000,6.0],[200000000,5.0],[500000000,4.2],[1e12,3.6]
+];
+
+let STAFF = [
+  ['Principal / Partner',420,80],['Project Manager',280,260],['Lead Architect',240,520],
+  ['Lead Engineer',240,440],['Senior Architect',180,680],['Architect / Engineer',130,1180],
+  ['BIM / CAD Technician',95,1420],['Sustainability Specialist',170,180],['Document Controller',80,320]
+];
+
+let DIRECT = [
+  ['Plotting & printing (A0/A1)',1,18000],['Topographic & UAV survey',1,55000],
+  ['Authority submission fees (MME/QCDD/Kahramaa)',1,42000],['3D visualization (outsourced)',12,3500],
+  ['Software licenses (project allocation)',1,36000],['Arabic/English translation',1,14000],
+  ['Local travel & site visits',38,650]
+];
+
+let SUBS = [
+  ['Geotechnical Investigation','GeoQatar Labs WLL',95000,12],
+  ['Wind Tunnel / CFD Study','Gulf Wind Engineering',140000,12],
+  ['Acoustic Engineering','Acoustica Doha',60000,15]
+];
+
+const AUTHORITIES = [
+  ['MME — Ministry of Municipality',true],['Ashghal — Public Works',true],
+  ['Kahramaa — Power & Water',true],['QCDD — Civil Defence (Fire)',true],
+  ['CEC — Central Engineering Cttee',false],['Qatar Rail / Metro Corridor',false],
+  ['LREDC — Lusail',true],['Msheireb Properties',false],['QFZA — Free Zone',false],['Environmental (EIA/EMP)',true]
+];
+
+let PAYMILES = [
+  ['Advance / Mobilization',10],['Concept Design complete',15],['Design Development complete',20],
+  ['Construction Documents complete',25],['Tender issued',10],['Construction Supervision (pro-rata)',15],
+  ['Handover / As-Built',5]
+];
+
+const TABS = [
+  ['identity','Identity','01'],['scope','Scope','02'],['fee','Fee Structure','03'],
+  ['manhour','Manhours','04'],['direct','Direct Costs','05'],['subs','Subconsultants','06'],
+  ['technical','Technical','07'],['authority','Authority','08'],['contract','Contract','09'],
+  ['summary','Summary','10']
+];
+
+let basis = 'pocc';
+
+/* ============================ BUILD UI ============================ */
+function buildTabs(){
+  const bar = $('tabbar');
+  TABS.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'+(i===0?' on':'');
+    b.innerHTML=`<span class="n">${t[2]}</span>${t[1]}`;
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+      document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      document.querySelector(`[data-panel="${t[0]}"]`).classList.add('on');
+      window.scrollTo({top:0,behavior:'smooth'});
+      if(t[0]==='summary') recalc();
+    };
+    bar.appendChild(b);
+  });
+}
+
+function buildDisciplines(){
+  const c=$('discList');
+  DISCIPLINES.forEach((d,i)=>{
+    const el=document.createElement('label');
+    el.className='chk'+(d[1]?' sel':'');
+    el.innerHTML=`<input type="checkbox" data-d="${i}" ${d[1]?'checked':''}><span>${d[0]}</span>`;
+    el.querySelector('input').onchange=e=>{
+      DISCIPLINES[i][1]=e.target.checked;
+      el.classList.toggle('sel',e.target.checked);
+      buildSplit();buildLump();recalc();
+    };
+    c.appendChild(el);
+  });
+}
+
+function buildPhases(){
+  const b=$('phaseBody');b.innerHTML='';
+  PHASES.forEach((p,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${p[0]}</td>
+      <td class="num"><input class="mono" type="number" data-p="${i}" value="${p[1]}" style="width:80px;text-align:right"></td>
+      <td class="num"><input type="checkbox" data-pa="${i}" ${p[2]?'checked':''}></td>`;
+    b.appendChild(tr);
+  });
+  b.querySelectorAll('[data-p]').forEach(inp=>inp.oninput=e=>{PHASES[+e.target.dataset.p][1]=parseFloat(e.target.value)||0;phaseSum();recalc();});
+  b.querySelectorAll('[data-pa]').forEach(inp=>inp.onchange=e=>{PHASES[+e.target.dataset.pa][2]=e.target.checked;phaseSum();recalc();});
+  phaseSum();
+}
+function phaseSum(){
+  const t=PHASES.filter(p=>p[2]).reduce((s,p)=>s+p[1],0);
+  $('phaseTotal').textContent=t.toFixed(0)+'%';
+  $('phaseWarn').className = Math.abs(t-100)<0.5 ? 'note' : 'note warnnote';
+  $('phaseWarn').innerHTML = Math.abs(t-100)<0.5 ? 'Phase weights sum to 100% ✓' : `Active phase weights sum to <strong>${t.toFixed(0)}%</strong> — should be 100%. Fees will be normalized.`;
+}
+
+function buildScale(){
+  const b=$('scaleBody');b.innerHTML='';
+  SCALE.forEach((s,i)=>{
+    const label = s[0]>=1e12 ? 'Above '+fmtCur(SCALE[i-1][0]) : fmtCur(s[0]);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${label}</td><td class="num"><input class="mono" type="number" step="0.1" data-s="${i}" value="${s[1]}" style="width:80px;text-align:right"></td>`;
+    b.appendChild(tr);
+  });
+  b.querySelectorAll('[data-s]').forEach(inp=>inp.oninput=e=>{SCALE[+e.target.dataset.s][1]=parseFloat(e.target.value)||0;recalc();});
+}
+
+function buildSplit(){
+  const b=$('splitBody');b.innerHTML='';
+  DISCIPLINES.forEach((d,i)=>{
+    if(!d[1])return;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${d[0]}</td>
+      <td class="num"><input class="mono" type="number" data-sp="${i}" value="${d[2]}" style="width:75px;text-align:right"></td>
+      <td class="num tnum" data-spfee="${i}">—</td>`;
+    b.appendChild(tr);
+  });
+  b.querySelectorAll('[data-sp]').forEach(inp=>inp.oninput=e=>{DISCIPLINES[+e.target.dataset.sp][2]=parseFloat(e.target.value)||0;recalc();});
+}
+
+function buildLump(){
+  const b=$('lumpBody');b.innerHTML='';
+  DISCIPLINES.forEach((d,i)=>{
+    if(!d[1])return;
+    if(d[4]===undefined) d[4]=0;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${d[0]}</td><td class="num"><input class="mono" type="number" data-lump="${i}" value="${d[4]||''}" placeholder="0" style="width:140px;text-align:right"></td>`;
+    b.appendChild(tr);
+  });
+  b.querySelectorAll('[data-lump]').forEach(inp=>inp.oninput=e=>{DISCIPLINES[+e.target.dataset.lump][4]=parseFloat(e.target.value)||0;recalc();});
+}
+
+function buildStaff(){
+  const b=$('staffBody');b.innerHTML='';
+  const oh=num('ohMult'),pm=num('profitM')/100;
+  STAFF.forEach((s,i)=>{
+    const bill=s[0]?s[1]*oh*(1+pm):0;
+    const cost=bill*s[2];
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td><input data-sn="${i}" value="${s[0]}" style="width:150px"></td>
+      <td class="num"><input class="mono" type="number" data-sr="${i}" value="${s[1]}" style="width:90px;text-align:right"></td>
+      <td class="num tnum">${fmtCur(bill)}</td>
+      <td class="num"><input class="mono" type="number" data-sh="${i}" value="${s[2]}" style="width:80px;text-align:right"></td>
+      <td class="num tnum">${fmtCur(cost)}</td>
+      <td><button class="btn danger" data-sd="${i}">×</button></td>`;
+    b.appendChild(tr);
+  });
+  b.querySelectorAll('[data-sn]').forEach(x=>x.oninput=e=>{STAFF[+e.target.dataset.sn][0]=e.target.value;});
+  b.querySelectorAll('[data-sr]').forEach(x=>x.oninput=e=>{STAFF[+e.target.dataset.sr][1]=parseFloat(e.target.value)||0;buildStaff();recalc();});
+  b.querySelectorAll('[data-sh]').forEach(x=>x.oninput=e=>{STAFF[+e.target.dataset.sh][2]=parseFloat(e.target.value)||0;buildStaff();recalc();});
+  b.querySelectorAll('[data-sd]').forEach(x=>x.onclick=e=>{STAFF.splice(+e.target.dataset.sd,1);buildStaff();recalc();});
+}
+
+function buildDirect(){
+  const b=$('directBody');b.innerHTML='';
+  DIRECT.forEach((d,i)=>{
+    const tot=d[1]*d[2];
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td><input data-dn="${i}" value="${d[0]}" style="width:230px"></td>
+      <td class="num"><input class="mono" type="number" data-dq="${i}" value="${d[1]}" style="width:60px;text-align:right"></td>
+      <td class="num"><input class="mono" type="number" data-du="${i}" value="${d[2]}" style="width:100px;text-align:right"></td>
+      <td class="num tnum">${fmtCur(tot)}</td>
+      <td><button class="btn danger" data-dd="${i}">×</button></td>`;
+    b.appendChild(tr);
+  });
+  b.querySelectorAll('[data-dn]').forEach(x=>x.oninput=e=>{DIRECT[+e.target.dataset.dn][0]=e.target.value;});
+  b.querySelectorAll('[data-dq]').forEach(x=>x.oninput=e=>{DIRECT[+e.target.dataset.dq][1]=parseFloat(e.target.value)||0;buildDirect();recalc();});
+  b.querySelectorAll('[data-du]').forEach(x=>x.oninput=e=>{DIRECT[+e.target.dataset.du][2]=parseFloat(e.target.value)||0;buildDirect();recalc();});
+  b.querySelectorAll('[data-dd]').forEach(x=>x.onclick=e=>{DIRECT.splice(+e.target.dataset.dd,1);buildDirect();recalc();});
+}
+
+function buildSubs(){
+  const b=$('subBody');b.innerHTML='';
+  SUBS.forEach((s,i)=>{
+    const billed=s[2]*(1+s[3]/100);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td><input data-subd="${i}" value="${s[0]}" style="width:150px"></td>
+      <td><input data-subc="${i}" value="${s[1]}" style="width:150px"></td>
+      <td class="num"><input class="mono" type="number" data-subf="${i}" value="${s[2]}" style="width:100px;text-align:right"></td>
+      <td class="num"><input class="mono" type="number" data-subm="${i}" value="${s[3]}" style="width:60px;text-align:right"></td>
+      <td class="num tnum">${fmtCur(billed)}</td>
+      <td><button class="btn danger" data-subdel="${i}">×</button></td>`;
+    b.appendChild(tr);
+  });
+  b.querySelectorAll('[data-subd]').forEach(x=>x.oninput=e=>{SUBS[+e.target.dataset.subd][0]=e.target.value;});
+  b.querySelectorAll('[data-subc]').forEach(x=>x.oninput=e=>{SUBS[+e.target.dataset.subc][1]=e.target.value;});
+  b.querySelectorAll('[data-subf]').forEach(x=>x.oninput=e=>{SUBS[+e.target.dataset.subf][2]=parseFloat(e.target.value)||0;buildSubs();recalc();});
+  b.querySelectorAll('[data-subm]').forEach(x=>x.oninput=e=>{SUBS[+e.target.dataset.subm][3]=parseFloat(e.target.value)||0;buildSubs();recalc();});
+  b.querySelectorAll('[data-subdel]').forEach(x=>x.onclick=e=>{SUBS.splice(+e.target.dataset.subdel,1);buildSubs();recalc();});
+}
+
+function buildAuth(){
+  const c=$('authList');c.innerHTML='';
+  AUTHORITIES.forEach((a,i)=>{
+    const el=document.createElement('label');
+    el.className='chk'+(a[1]?' sel':'');
+    el.innerHTML=`<input type="checkbox" data-a="${i}" ${a[1]?'checked':''}><span>${a[0]}</span>`;
+    el.querySelector('input').onchange=e=>{AUTHORITIES[i][1]=e.target.checked;el.classList.toggle('sel',e.target.checked);recalc();};
+    c.appendChild(el);
+  });
+}
+
+function buildPay(){
+  const b=$('payBody');b.innerHTML='';
+  PAYMILES.forEach((p,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><input data-pmn="${i}" value="${p[0]}" style="width:230px"></td>
+      <td class="num"><input class="mono" type="number" data-pm="${i}" value="${p[1]}" style="width:70px;text-align:right"></td>
+      <td class="num tnum" data-pmamt="${i}">—</td>`;
+    b.appendChild(tr);
+  });
+  b.querySelectorAll('[data-pmn]').forEach(x=>x.oninput=e=>{PAYMILES[+e.target.dataset.pmn][0]=e.target.value;});
+  b.querySelectorAll('[data-pm]').forEach(x=>x.oninput=e=>{PAYMILES[+e.target.dataset.pm][1]=parseFloat(e.target.value)||0;recalc();});
+}
+
+/* ============================ CALC ENGINE ============================ */
+function staffTotals(){
+  const oh=num('ohMult'),pm=num('profitM')/100;
+  let hours=0,raw=0,bill=0;
+  STAFF.forEach(s=>{hours+=s[2];raw+=s[1]*s[2];bill+=s[1]*oh*(1+pm)*s[2];});
+  return {hours,raw,bill};
+}
+function directTotal(){return DIRECT.reduce((s,d)=>s+d[1]*d[2],0);}
+function subTotals(){
+  let fee=0,billed=0;
+  SUBS.forEach(s=>{fee+=s[2];billed+=s[2]*(1+s[3]/100);});
+  return {fee,billed};
+}
+function appliedScaleRate(cost){
+  for(const [thr,rate] of SCALE){ if(cost<=thr) return rate; }
+  return SCALE[SCALE.length-1][1];
+}
+function poccFee(){
+  const cost=num('constCost');
+  const base=appliedScaleRate(cost)/100;
+  const comp=parseFloat($('complexity').value);
+  const ft=num('fastTrack')/100, buf=num('buffer')/100;
+  const eff=base*(1+comp)*(1+ft)*(1+buf);
+  return {cost,base,eff,fee:cost*eff};
+}
+function lumpFee(){
+  let sub=0;
+  DISCIPLINES.forEach(d=>{if(d[1])sub+=(d[4]||0);});
+  const cont=num('lumpCont')/100, infl=num('lumpInfl')/100;
+  return {sub,fee:sub*(1+cont+infl)};
+}
+
+function professionalFee(){
+  if(basis==='pocc')return poccFee().fee;
+  if(basis==='lump')return lumpFee().fee;
+  return staffTotals().bill;
+}
+
+function recalc(){
+  const cur=symbol();
+  document.querySelectorAll('.cur, #c1').forEach(()=>{});
+  // staff
+  const st=staffTotals();
+  $('mhHours').textContent=fmtCur(st.hours);
+  $('mhFTE').textContent=(st.hours/(1800*(num('util')/100||1))).toFixed(1);
+  $('mhRaw').textContent=fmtCur(st.raw);
+  $('mhBill').textContent=fmtCur(st.bill);
+  $('staffHours').textContent=fmtCur(st.hours);
+  $('staffCost').textContent=cur+' '+fmtCur(st.bill);
+  $('teHours').textContent=fmtCur(st.hours);
+  $('teRaw').textContent=fmtCur(st.raw);
+  $('teBill').textContent=fmtCur(st.bill);
+
+  // direct
+  const dt=directTotal();
+  $('directTotal').textContent=cur+' '+fmtCur(dt);
+
+  // subs
+  const sub=subTotals();
+  $('subFee').textContent=cur+' '+fmtCur(sub.fee);
+  $('subBilled').textContent=cur+' '+fmtCur(sub.billed);
+
+  // pocc detail
+  const p=poccFee();
+  $('appliedRate').textContent=(p.base*100).toFixed(2)+'%';
+  $('effRate').textContent=(p.eff*100).toFixed(2)+'%';
+
+  // lump
+  const l=lumpFee();
+  $('lumpSub').textContent=cur+' '+fmtCur(l.sub);
+
+  // professional fee
+  const prof=professionalFee();
+
+  // discipline split (pocc/lump basis fee distribution)
+  const activeD=DISCIPLINES.filter(d=>d[1]);
+  const splitSum=activeD.reduce((s,d)=>s+d[2],0)||1;
+  let splitFeeTotal=0;
+  activeD.forEach((d,i)=>{
+    const idx=DISCIPLINES.indexOf(d);
+    const fee=prof*(d[2]/splitSum);
+    splitFeeTotal+=fee;
+    const cell=document.querySelector(`[data-spfee="${idx}"]`);
+    if(cell)cell.textContent=cur+' '+fmtCur(fee);
+  });
+  $('splitTotal').textContent=splitSum.toFixed(0)+'%';
+  $('splitFee').textContent=cur+' '+fmtCur(splitFeeTotal);
+
+  // authorities
+  $('authCount').textContent=AUTHORITIES.filter(a=>a[1]).length;
+
+  // technical benchmark
+  const gfa=num('gfa');
+  $('gfaBench').textContent = gfa>0 ? cur+' '+fmtCur(prof/gfa) : '—';
+
+  // payment
+  const payT=PAYMILES.reduce((s,p)=>s+p[1],0);
+  $('payTotal').textContent=payT.toFixed(0)+'%';
+  PAYMILES.forEach((pm,i)=>{
+    const cell=document.querySelector(`[data-pmamt="${i}"]`);
+    if(cell)cell.textContent=cur+' '+fmtCur(prof*pm[1]/100);
+  });
+  $('payAmt').textContent=cur+' '+fmtCur(prof*payT/100);
+  $('payWarn').className=Math.abs(payT-100)<0.5?'note':'note warnnote';
+  $('payWarn').innerHTML=Math.abs(payT-100)<0.5?'Milestones total 100% ✓':`Milestones total <strong>${payT.toFixed(0)}%</strong> — should be 100%.`;
+
+  // grand totals
+  const expenses=dt+sub.billed;
+  const total=prof+expenses;
+  const cost=num('constCost');
+
+  $('hCost').textContent=cur+' '+fmtCur(cost);
+  $('hFee').textContent=cur+' '+fmtCur(prof);
+  $('hRate').textContent=cost>0?((prof/cost)*100).toFixed(2)+'%':'—';
+
+  $('c1').textContent=cur;
+  $('sumProf').textContent=fmtCur(prof);
+  $('sumExp').textContent=fmtCur(expenses);
+  $('sumTotal').textContent=fmtCur(total);
+  $('sumPct').textContent=cost>0?((prof/cost)*100).toFixed(2)+'%':'—';
+
+  // composition bar
+  buildCompBar(prof,dt,sub.billed,total,cur);
+  buildChecks(prof,cost,p,payT,splitSum,gfa);
+  basisLabel();
+}
+
+function basisLabel(){
+  const map={pocc:'Percentage of Construction Cost',lump:'Lump Sum (Fixed Fee)',te:'Time & Expense (rolled from manhours)'};
+  $('basisNote').textContent='Active fee basis: '+map[basis]+'.';
+}
+
+function buildCompBar(prof,direct,sub,total,cur){
+  if(total<=0){$('compBar').innerHTML='';$('compLegend').innerHTML='';return;}
+  const parts=[['Professional Fee',prof,'var(--accent)'],['Reimbursables',direct,'var(--accent2)'],['Subconsultants',sub,'var(--gold)']];
+  $('compBar').innerHTML=parts.map(p=>{
+    const w=(p[1]/total*100);
+    return `<div class="seg" style="width:${w}%;background:${p[2]}">${w>9?w.toFixed(0)+'%':''}</div>`;
+  }).join('');
+  $('compLegend').innerHTML=parts.map(p=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:16px"><span style="width:11px;height:11px;background:${p[2]};display:inline-block"></span>${p[0]} — ${cur} ${fmtCur(p[1])}</span>`).join('');
+}
+
+function buildChecks(prof,cost,p,payT,splitSum,gfa){
+  const c=[];
+  const rate=cost>0?prof/cost*100:0;
+  if(basis==='pocc'){
+    if(rate<2.5)c.push(['warn','Effective rate below 2.5% is unusually low for full A&E scope in Qatar.']);
+    else if(rate>9)c.push(['warn','Effective rate above 9% is high — verify scope & complexity premium.']);
+    else c.push(['good',`Effective rate ${rate.toFixed(2)}% sits within a typical Qatar A&E band.`]);
+  }
+  const phaseT=PHASES.filter(x=>x[2]).reduce((s,x)=>s+x[1],0);
+  c.push([Math.abs(phaseT-100)<0.5?'good':'warn',`Phase weighting totals ${phaseT.toFixed(0)}%.`]);
+  c.push([Math.abs(payT-100)<0.5?'good':'warn',`Payment milestones total ${payT.toFixed(0)}%.`]);
+  c.push([Math.abs(splitSum-100)<0.5?'good':'warn',`Discipline split totals ${splitSum.toFixed(0)}% (auto-normalized).`]);
+  if(gfa>0){
+    const perM=prof/gfa;
+    c.push(['good',`Design fee ≈ ${symbol()} ${fmtCur(perM)} / m² GFA.`]);
+  }
+  const activeDisc=DISCIPLINES.filter(d=>d[1]).length;
+  c.push([activeDisc>0?'good':'warn',`${activeDisc} disciplines active.`]);
+  $('checks').innerHTML=c.map(x=>`<div style="display:flex;gap:9px;padding:6px 0;border-bottom:1px solid var(--line2)"><span style="color:${x[0]==='good'?'var(--good)':'var(--warn)'};font-weight:700">${x[0]==='good'?'✓':'!'}</span><span>${x[1]}</span></div>`).join('');
+}
+
+/* ============================ PROPOSAL DOC ============================ */
+function generateProposal(){
+  recalc();
+  const cur=symbol();
+  const prof=professionalFee();
+  const dt=directTotal(), sub=subTotals();
+  const total=prof+dt+sub.billed;
+  const cost=num('constCost');
+  const activeDisc=DISCIPLINES.filter(d=>d[1]).map(d=>d[0]);
+  const activePhases=PHASES.filter(p=>p[2]);
+  const phaseSum=activePhases.reduce((s,p)=>s+p[1],0)||1;
+  const activeAuth=AUTHORITIES.filter(a=>a[1]).map(a=>a[0]);
+  const date=$('propDate').value||new Date().toISOString().slice(0,10);
+
+  const splitSum=DISCIPLINES.filter(d=>d[1]).reduce((s,d)=>s+d[2],0)||1;
+
+  let html=`
+    <h1>${$('projName').value}</h1>
+    <div class="tag">PROPOSAL FOR PROFESSIONAL DESIGN SERVICES · ${$('projRef').value} · ${$('propRev').value}</div>
+    <div style="margin:18px 0 6px" class="docmeta">
+      <div><span>Prepared by</span><strong>${$('firmName').value}</strong></div>
+      <div><span>For</span><strong>${$('clientName').value}</strong></div>
+      <div><span>CR / UPDA</span><strong>${$('firmCR').value} / ${$('firmUPDA').value}</strong></div>
+      <div><span>Client type</span><strong>${$('clientType').value}</strong></div>
+      <div><span>Project type</span><strong>${$('projType').value}</strong></div>
+      <div><span>Location</span><strong>${$('projLoc').value}</strong></div>
+      <div><span>Proposal date</span><strong>${date}</strong></div>
+      <div><span>Validity</span><strong>${num('propValid')} days</strong></div>
+    </div>
+
+    <h2>1 · Project Understanding</h2>
+    <p>${$('firmName').value} is pleased to submit this proposal for full design and engineering services for ${$('projName').value}, a ${$('projType').value.toLowerCase()} development in ${$('projLoc').value}. The project comprises approximately <strong>${fmtCur(num('gfa'))} m² GFA</strong> across ${num('floorsA')} floors above grade and ${num('floorsB')} basement levels, rising to ${num('height')} m, with an estimated construction value of <strong>${cur} ${fmtCur(cost)}</strong>. Design targets a ${$('gsas')} rating using a ${$('struct')} structural system.</p>
+
+    <h2>2 · Scope of Services — Disciplines</h2>
+    <div>${activeDisc.map(d=>`<div class="checkitem">${d}</div>`).join('')}</div>
+
+    <h2>3 · Design Phases &amp; Fee Distribution</h2>
+    <table><thead><tr><th>Phase</th><th class="num">Weight</th><th class="num">Fee (${cur})</th></tr></thead><tbody>
+    ${activePhases.map(p=>`<tr><td>${p[0]}</td><td class="num">${(p[1]/phaseSum*100).toFixed(0)}%</td><td class="num tnum">${fmtCur(prof*p[1]/phaseSum)}</td></tr>`).join('')}
+    </tbody></table>
+
+    <h2>4 · Fee Summary</h2>
+    <div class="docline"><span>Fee basis</span><strong>${basis==='pocc'?'Percentage of Construction Cost ('+(poccFee().eff*100).toFixed(2)+'%)':basis==='lump'?'Lump Sum':'Time & Expense'}</strong></div>
+    <div class="docline"><span>Professional design fee</span><strong>${cur} ${fmtCur(prof)}</strong></div>
+    <div class="docline"><span>Reimbursable expenses</span><strong>${cur} ${fmtCur(dt)}</strong></div>
+    <div class="docline"><span>Subconsultants (incl. markup)</span><strong>${cur} ${fmtCur(sub.billed)}</strong></div>
+    <div class="docline" style="border-top:2px solid var(--ink);margin-top:6px;font-size:1.05rem"><span><strong>Total Proposal Value</strong></span><strong>${cur} ${fmtCur(total)}</strong></div>
+
+    <h2>5 · Fee Breakdown by Discipline</h2>
+    <table><thead><tr><th>Discipline</th><th class="num">Fee (${cur})</th></tr></thead><tbody>
+    ${DISCIPLINES.filter(d=>d[1]).map(d=>`<tr><td>${d[0]}</td><td class="num tnum">${fmtCur(prof*d[2]/splitSum)}</td></tr>`).join('')}
+    </tbody></table>
+
+    <h2>6 · Payment Schedule</h2>
+    <table><thead><tr><th>Milestone</th><th class="num">%</th><th class="num">Amount (${cur})</th></tr></thead><tbody>
+    ${PAYMILES.map(p=>`<tr><td>${p[0]}</td><td class="num">${p[1]}%</td><td class="num tnum">${fmtCur(prof*p[1]/100)}</td></tr>`).join('')}
+    </tbody></table>
+    <p class="small" style="margin-top:8px">Advance ${num('payAdvance')}% · Retention ${num('payRetention')}% · Payment terms net ${num('payDays')} days.</p>
+
+    <h2>7 · Authority Coordination (in scope)</h2>
+    <div>${activeAuth.map(a=>`<div class="checkitem">${a}</div>`).join('')}</div>
+    <p class="small" style="margin-top:8px">Includes ${num('nocCount')} NOC applications and ${num('authRev')} authority revision rounds. Design to Qatar Construction Standards (QCS 2014).</p>
+
+    <h2>8 · Commercial Terms</h2>
+    <div class="docline"><span>Contract form</span><strong>${$('contractType').value}</strong></div>
+    <div class="docline"><span>Governing law</span><strong>${$('govLaw').value}</strong></div>
+    <div class="docline"><span>Dispute resolution</span><strong>${$('dispute').value}</strong></div>
+    <div class="docline"><span>Liability cap</span><strong>${num('liability')}× professional fee</strong></div>
+    <div class="docline"><span>PI insurance</span><strong>${cur} ${num('piIns')}M</strong></div>
+    <div class="docline"><span>Defects liability period</span><strong>${num('dlp')} months</strong></div>
+
+    <h2>9 · Key Assumptions &amp; Exclusions</h2>
+    <p class="small"><strong>Assumptions:</strong> Client to provide topographic survey, soil report and utility records. ${num('authRev')} rounds of client comments per phase. Design based on QCS 2014 and metric units. English primary with Arabic translations as noted. Fee valid ${num('propValid')} days, subject to signed contract before commencement.</p>
+    <p class="small" style="margin-top:6px"><strong>Exclusions:</strong> Geotechnical drilling &amp; lab testing (coordination only), specialist studies beyond those listed, authority fees payable directly to authorities, FF&amp;E procurement, contractor selection, and any work outside Qatar jurisdiction.</p>
+
+    <h2>10 · Acceptance</h2>
+    <div style="display:flex;gap:40px;margin-top:30px">
+      <div style="flex:1;border-top:1px solid var(--ink);padding-top:6px"><strong>${$('firmName').value}</strong><br><span class="small">Authorized signatory · date</span></div>
+      <div style="flex:1;border-top:1px solid var(--ink);padding-top:6px"><strong>${$('clientName').value}</strong><br><span class="small">Authorized signatory · date</span></div>
+    </div>
+    <p class="small" style="margin-top:24px;color:var(--muted);text-align:center">Generated by the Qatar A&amp;E Proposal &amp; Pricing Model — figures are indicative and subject to contract.</p>
+  `;
+  const doc=$('proposalDoc');
+  doc.innerHTML=html;
+  doc.style.display='block';
+  doc.scrollIntoView({behavior:'smooth'});
+}
+
+/* ============================ EVENTS ============================ */
+function wireBasis(){
+  $('basisToggle').querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>{
+      basis=b.dataset.basis;
+      $('basisToggle').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      $('basis-pocc').style.display=basis==='pocc'?'block':'none';
+      $('basis-lump').style.display=basis==='lump'?'block':'none';
+      $('basis-te').style.display=basis==='te'?'block':'none';
+      $('discSplitCard').style.display=basis==='te'?'none':'block';
+      recalc();
+    };
+  });
+}
+
+function wireGlobal(){
+  // recalc on any input change in these tabs
+  ['constCost','complexity','fastTrack','buffer','costBasis','lumpCont','lumpInfl',
+   'ohMult','profitM','util','gfa','nfa','siteArea','far','floorsA','floorsB','height',
+   'blocks','units','gsas','struct','program','nocCount','authRev','authLead',
+   'payAdvance','payRetention','payDays','liability','piIns','dlp','currency'].forEach(id=>{
+    const el=$(id); if(el){el.oninput=recalc; el.onchange=recalc;}
+  });
+  $('ohMult').oninput=()=>{buildStaff();recalc();};
+  $('profitM').oninput=()=>{buildStaff();recalc();};
+
+  $('addStaff').onclick=()=>{STAFF.push(['New role',120,100]);buildStaff();recalc();};
+  $('addDirect').onclick=()=>{DIRECT.push(['New item',1,0]);buildDirect();recalc();};
+  $('addSub').onclick=()=>{SUBS.push(['Discipline','Company',0,12]);buildSubs();recalc();};
+
+  $('genProp').onclick=generateProposal;
+  $('printBtn').onclick=()=>{generateProposal();setTimeout(()=>window.print(),200);};
+  $('saveBtn').onclick=saveInputs;
+  $('loadBtn').onclick=()=>$('fileIn').click();
+  $('fileIn').onchange=loadInputs;
+}
+
+function collect(){
+  const o={};
+  document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)o[el.id]=el.type==='checkbox'?el.checked:el.value;});
+  o._STAFF=STAFF;o._DIRECT=DIRECT;o._SUBS=SUBS;o._DISC=DISCIPLINES.map(d=>[d[1],d[2],d[4]||0]);
+  o._PHASE=PHASES.map(p=>[p[1],p[2]]);o._AUTH=AUTHORITIES.map(a=>a[1]);o._PAY=PAYMILES;o._SCALE=SCALE;o._basis=basis;
+  return o;
+}
+function saveInputs(){
+  const blob=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=($('projRef').value||'proposal')+'_pricing.json';a.click();
+}
+function loadInputs(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const o=JSON.parse(r.result);
+      if(o._STAFF)STAFF=o._STAFF;if(o._DIRECT)DIRECT=o._DIRECT;if(o._SUBS)SUBS=o._SUBS;
+      if(o._SCALE)o._SCALE.forEach((s,i)=>{if(SCALE[i])SCALE[i][1]=s[1];});
+      if(o._DISC)o._DISC.forEach((d,i)=>{if(DISCIPLINES[i]){DISCIPLINES[i][1]=d[0];DISCIPLINES[i][2]=d[1];DISCIPLINES[i][4]=d[2];}});
+      if(o._PHASE)o._PHASE.forEach((p,i)=>{if(PHASES[i]){PHASES[i][1]=p[0];PHASES[i][2]=p[1];}});
+      if(o._AUTH)o._AUTH.forEach((a,i)=>{if(AUTHORITIES[i])AUTHORITIES[i][1]=a;});
+      if(o._PAY)PAYMILES=o._PAY;
+      if(o._basis)basis=o._basis;
+      Object.keys(o).forEach(k=>{if(k[0]!=='_'){const el=$(k);if(el){if(el.type==='checkbox')el.checked=o[k];else el.value=o[k];}}});
+      // rebuild everything
+      rebuildAll();
+      alert('Inputs loaded.');
+    }catch(err){alert('Could not parse file.');}
+  };
+  r.readAsText(f);
+}
+
+function rebuildAll(){
+  $('discList').innerHTML='';buildDisciplines();
+  buildPhases();buildScale();buildSplit();buildLump();buildStaff();
+  buildDirect();buildSubs();$('authList').innerHTML='';buildAuth();buildPay();
+  // basis toggle visual
+  $('basisToggle').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.basis===basis));
+  $('basis-pocc').style.display=basis==='pocc'?'block':'none';
+  $('basis-lump').style.display=basis==='lump'?'block':'none';
+  $('basis-te').style.display=basis==='te'?'block':'none';
+  $('discSplitCard').style.display=basis==='te'?'none':'block';
+  recalc();
+}
+
+/* ============================ INIT ============================ */
+$('propDate').value=new Date().toISOString().slice(0,10);
+buildTabs();
+buildDisciplines();
+buildPhases();
+buildScale();
+buildSplit();
+buildLump();
+buildStaff();
+buildDirect();
+buildSubs();
+buildAuth();
+buildPay();
+wireBasis();
+wireGlobal();
+recalc();
+</script>
+</body>
+</html>
